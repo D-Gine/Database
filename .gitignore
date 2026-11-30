@@ -15,3 +15,5 @@
 # Python
 .venv/
 __pycache__/
+scripts/fetch_SRD5/seed.sql
+scripts/fetch_SRD5/data/
