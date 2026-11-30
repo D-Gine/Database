@@ -11,3 +11,7 @@
 # Editor/IDE
 # .idea/
 .vscode/
+
+# Python
+.venv/
+__pycache__/
