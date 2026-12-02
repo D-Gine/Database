@@ -37,7 +37,7 @@ if [[ "$SKIP_FETCH" -eq 0 ]]; then
   "$PY" fetch_all.py
 fi
 
-for script in load_classes load_subclasses load_features load_spells load_equipment load_races; do
+for script in load_classes load_subclasses load_features load_spells load_equipment load_races load_reference; do
   echo "== $script"
   "$PY" "$script.py"
 done
