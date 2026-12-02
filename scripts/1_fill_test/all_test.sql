@@ -65,6 +65,13 @@ INSERT INTO public.types VALUES ('9de518ed-3fff-5292-b34a-3a9afe3fac7c', '0e3196
 INSERT INTO public.types VALUES ('56b309ce-2c23-550d-9292-60cff77fe678', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'Rogue path', '{"tags": ["e5a7d58f-7842-4bac-ae72-0c344883303f", "feb99382-cb61-5753-b7ec-69f8dbc8e601"]}');
 INSERT INTO public.types VALUES ('0e026bb4-8772-57bc-af07-9529b281dea5', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'Warlock spell', '{"tags": ["080bae99-829d-4fc9-91c7-6b43b06b24b0", "b70fd197-b419-5806-ab73-c3861edc19f3"]}');
 INSERT INTO public.types VALUES ('1ab42a70-ffe6-52c2-89a1-e5d9b52603d2', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'Wizard spell', '{"tags": ["080bae99-829d-4fc9-91c7-6b43b06b24b0", "3c6bfa89-2da6-5409-8c59-c205563e65ff"]}');
+INSERT INTO public.types VALUES ('289cb470-4acc-5a2e-9b90-99fcddedd837', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'Race choice', '{"tags": ["e713541e-82ed-54d3-8309-b180aae98925"]}');
+INSERT INTO public.types VALUES ('c20e06dd-0b25-53d4-90cd-fca960f3f30b', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'Background choice', '{"tags": ["05f073c8-889f-5820-8e68-677f4e14fd06"]}');
+INSERT INTO public.types VALUES ('4906812e-a080-509a-8832-6bc0ac861973', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'Alignment choice', '{"tags": ["2b216638-0547-55e6-bfdc-66299e7a761a"]}');
+INSERT INTO public.types VALUES ('2ea7fc2d-6723-59d7-8c1d-a1646d05e866', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'Dwarf subrace', '{"tags": ["f24e7e11-6edd-567b-a914-c9a3f4b8feba", "9993b014-ff01-5564-ad01-fbd87d7b9ba6"]}');
+INSERT INTO public.types VALUES ('bfa31e64-c595-57c4-b3ec-04fae15fa3c9', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'Elf subrace', '{"tags": ["f24e7e11-6edd-567b-a914-c9a3f4b8feba", "9439daf0-69e6-541f-8ce1-a6442652f356"]}');
+INSERT INTO public.types VALUES ('04ab5645-bf55-59a4-ab92-9546fbdd08c6', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'Gnome subrace', '{"tags": ["f24e7e11-6edd-567b-a914-c9a3f4b8feba", "b16e44aa-7330-565a-8f14-acb4e5e2ca5b"]}');
+INSERT INTO public.types VALUES ('cb100a4c-0523-5660-9baa-0f8cb4a7a5cd', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'Halfling subrace', '{"tags": ["f24e7e11-6edd-567b-a914-c9a3f4b8feba", "cdeff472-a86e-5cfd-9cfc-3bd64d7ff66f"]}');
 
 
 --
@@ -101,6 +108,13 @@ INSERT INTO public.static_components_templates VALUES ('9677918a-2dc8-58d6-badb-
 INSERT INTO public.static_components_templates VALUES ('eaa175c0-2db5-5eb7-b6ac-b897bb2b17bb', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'Rogue path', 'rogue path', '56b309ce-2c23-550d-9292-60cff77fe678');
 INSERT INTO public.static_components_templates VALUES ('e5c49b06-36e6-5653-aa05-d152c7ead3da', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'Warlock spells', 'warlock spells', '0e026bb4-8772-57bc-af07-9529b281dea5');
 INSERT INTO public.static_components_templates VALUES ('fef33e98-f392-5e27-840b-ec40cb69fc9e', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'Wizard spells', 'wizard spells', '1ab42a70-ffe6-52c2-89a1-e5d9b52603d2');
+INSERT INTO public.static_components_templates VALUES ('3b26a121-0055-5309-86fa-5aba92a26614', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'Race', 'Race of the character', '289cb470-4acc-5a2e-9b90-99fcddedd837');
+INSERT INTO public.static_components_templates VALUES ('028229bb-6d3d-5f10-9f35-24f08951376f', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'Background', 'Background of the character', 'c20e06dd-0b25-53d4-90cd-fca960f3f30b');
+INSERT INTO public.static_components_templates VALUES ('435d1004-a38f-5d31-b02f-3d6f3d44e637', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'Alignment', 'Alignment of the character', '4906812e-a080-509a-8832-6bc0ac861973');
+INSERT INTO public.static_components_templates VALUES ('a6d527d0-2219-57b5-8955-1e0363365362', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'Dwarf subrace', 'dwarf subrace', '2ea7fc2d-6723-59d7-8c1d-a1646d05e866');
+INSERT INTO public.static_components_templates VALUES ('f8d99c70-6c3e-50dd-b190-5775949abef9', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'Elf subrace', 'elf subrace', 'bfa31e64-c595-57c4-b3ec-04fae15fa3c9');
+INSERT INTO public.static_components_templates VALUES ('5f60b7ff-5f93-5b82-be4e-7bcb80777b23', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'Gnome subrace', 'gnome subrace', '04ab5645-bf55-59a4-ab92-9546fbdd08c6');
+INSERT INTO public.static_components_templates VALUES ('3629fd17-e6b5-5566-848a-1bb9f2a98ace', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'Halfling subrace', 'halfling subrace', 'cb100a4c-0523-5660-9baa-0f8cb4a7a5cd');
 
 
 --
@@ -159,7 +173,7 @@ INSERT INTO public.next_scripts VALUES ('bc99527e-a6d2-4634-9b5a-8861519bf194', 
 #   node_values[CLASS_NODE] = {"classes": [{"class": enum_id, "level": n}, ...]}
 #   Return None while the next node cannot be determined.
 CLASS_NODE = "5add1a83-bd43-4385-b04a-c3797138d684"
-STATS_NODE = "4fbb7e27-8e26-47dd-bea1-f687cc4a98db"
+RACE_NODE = "3ca3a034-475d-502f-90ab-5c8d077d03c9"
 
 def is_node_in_tree(node_id, current_tree):
     tree = current_tree
@@ -199,7 +213,7 @@ def get_next_node(node_values, current_tree, target_node, params):
         if not is_node_in_tree(block, current_tree):
             return block
 
-    return STATS_NODE
+    return RACE_NODE
 ');
 INSERT INTO public.next_scripts VALUES ('8640865c-9493-4d58-9f32-ce875241b9ab', '
 def get_next_node(node_values, current_tree, target_node, params):
@@ -214,6 +228,27 @@ def get_next_node(node_values, current_tree, target_node, params):
 -- Dependencies: 220
 -- Data for Name: nodes; Type: TABLE DATA; Schema: public; Owner: prout
 --
+
+INSERT INTO public.next_scripts VALUES ('01757e04-6eff-5b37-8fe6-0cfe5533c484', '# race choice
+#   node_values[RACE_NODE] = <race enum id>
+#   Races with a subrace go to their subrace step, the others to the background.
+BACKGROUND_NODE = "cbbf3753-c5e4-5c9f-b063-afb0f86a53c3"
+
+SUBRACE_NODES = {
+    "5b88acf3-fa26-56a6-8d53-407d391712c6": "3a81fdd0-dc0a-5423-be42-51a1832ae3ca",  # dwarf -> dwarf subrace
+    "c0a22c17-2cd6-54c2-9838-b1399122052c": "bb816be3-c3be-561f-bf37-d19b8b29a39b",  # elf -> elf subrace
+    "767c0a61-4e63-5aec-8bcc-e8ed80994eda": "1fed09a5-0965-5821-9e9b-2e8b3f458116",  # gnome -> gnome subrace
+    "9a0234ed-fe5d-595c-85ea-7958f6959cfa": "7a49fa05-8d49-5547-b87a-f0ed50cc449d",  # halfling -> halfling subrace
+}
+
+def get_next_node(node_values, current_tree, target_node, params):
+    if target_node not in node_values:
+        return None
+    value = node_values.get(target_node)
+    if type(value) != "string":
+        return None
+    return SUBRACE_NODES.get(value, BACKGROUND_NODE)
+');
 
 INSERT INTO public.nodes VALUES ('5add1a83-bd43-4385-b04a-c3797138d684', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'c1d8156c-ad1a-4df0-94e8-11dba7aae8f8', 'bc99527e-a6d2-4634-9b5a-8861519bf194', '{}');
 INSERT INTO public.nodes VALUES ('5b76ec32-3f44-402c-80c7-27716cce8492', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', '08e6a40e-4f5e-47f7-bd91-7118f4ce4d29', 'bc99527e-a6d2-4634-9b5a-8861519bf194', '{}');
@@ -231,6 +266,13 @@ INSERT INTO public.nodes VALUES ('febc3a23-84a5-5ea1-8eed-09b9383f507f', '0e3196
 INSERT INTO public.nodes VALUES ('10ce47bc-5bfb-5277-994f-93eb44bd255c', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'eaa175c0-2db5-5eb7-b6ac-b897bb2b17bb', 'bc99527e-a6d2-4634-9b5a-8861519bf194', '{}');
 INSERT INTO public.nodes VALUES ('75e91218-554d-524c-bc59-325c929ce07b', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'e5c49b06-36e6-5653-aa05-d152c7ead3da', 'bc99527e-a6d2-4634-9b5a-8861519bf194', '{}');
 INSERT INTO public.nodes VALUES ('7bc2d4a7-6774-5cdd-a2ac-91417b744e08', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'fef33e98-f392-5e27-840b-ec40cb69fc9e', 'bc99527e-a6d2-4634-9b5a-8861519bf194', '{}');
+INSERT INTO public.nodes VALUES ('3ca3a034-475d-502f-90ab-5c8d077d03c9', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', '3b26a121-0055-5309-86fa-5aba92a26614', '01757e04-6eff-5b37-8fe6-0cfe5533c484', '{}');
+INSERT INTO public.nodes VALUES ('3a81fdd0-dc0a-5423-be42-51a1832ae3ca', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'a6d527d0-2219-57b5-8955-1e0363365362', '8640865c-9493-4d58-9f32-ce875241b9ab', '{"next": "cbbf3753-c5e4-5c9f-b063-afb0f86a53c3"}');
+INSERT INTO public.nodes VALUES ('bb816be3-c3be-561f-bf37-d19b8b29a39b', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'f8d99c70-6c3e-50dd-b190-5775949abef9', '8640865c-9493-4d58-9f32-ce875241b9ab', '{"next": "cbbf3753-c5e4-5c9f-b063-afb0f86a53c3"}');
+INSERT INTO public.nodes VALUES ('1fed09a5-0965-5821-9e9b-2e8b3f458116', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', '5f60b7ff-5f93-5b82-be4e-7bcb80777b23', '8640865c-9493-4d58-9f32-ce875241b9ab', '{"next": "cbbf3753-c5e4-5c9f-b063-afb0f86a53c3"}');
+INSERT INTO public.nodes VALUES ('7a49fa05-8d49-5547-b87a-f0ed50cc449d', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', '3629fd17-e6b5-5566-848a-1bb9f2a98ace', '8640865c-9493-4d58-9f32-ce875241b9ab', '{"next": "cbbf3753-c5e4-5c9f-b063-afb0f86a53c3"}');
+INSERT INTO public.nodes VALUES ('cbbf3753-c5e4-5c9f-b063-afb0f86a53c3', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', '028229bb-6d3d-5f10-9f35-24f08951376f', '8640865c-9493-4d58-9f32-ce875241b9ab', '{"next": "ca2fd190-5316-563f-afa8-10ad34cc21ed"}');
+INSERT INTO public.nodes VALUES ('ca2fd190-5316-563f-afa8-10ad34cc21ed', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', '435d1004-a38f-5d31-b02f-3d6f3d44e637', '8640865c-9493-4d58-9f32-ce875241b9ab', '{"next": "4fbb7e27-8e26-47dd-bea1-f687cc4a98db"}');
 
 
 --
@@ -264,6 +306,14 @@ INSERT INTO public.tags VALUES ('030cfd20-f367-5ff7-ba48-ba597a987c3a', '0e3196a
 INSERT INTO public.tags VALUES ('feb99382-cb61-5753-b7ec-69f8dbc8e601', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'rogue');
 INSERT INTO public.tags VALUES ('b70fd197-b419-5806-ab73-c3861edc19f3', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'warlock');
 INSERT INTO public.tags VALUES ('3c6bfa89-2da6-5409-8c59-c205563e65ff', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'wizard');
+INSERT INTO public.tags VALUES ('e713541e-82ed-54d3-8309-b180aae98925', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'race');
+INSERT INTO public.tags VALUES ('f24e7e11-6edd-567b-a914-c9a3f4b8feba', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'subrace');
+INSERT INTO public.tags VALUES ('05f073c8-889f-5820-8e68-677f4e14fd06', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'background');
+INSERT INTO public.tags VALUES ('2b216638-0547-55e6-bfdc-66299e7a761a', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'alignment');
+INSERT INTO public.tags VALUES ('9993b014-ff01-5564-ad01-fbd87d7b9ba6', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'dwarf');
+INSERT INTO public.tags VALUES ('9439daf0-69e6-541f-8ce1-a6442652f356', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'elf');
+INSERT INTO public.tags VALUES ('b16e44aa-7330-565a-8f14-acb4e5e2ca5b', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'gnome');
+INSERT INTO public.tags VALUES ('cdeff472-a86e-5cfd-9cfc-3bd64d7ff66f', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'halfling');
 
 
 --
