@@ -38,7 +38,7 @@ AS $$
     )
     DELETE FROM dynamic_components
     WHERE
-        entity_id = entity_id
+        dynamic_components.entity_id = $1
         AND template_id NOT IN (SELECT template_id FROM new_values);
 $$;
 
@@ -53,5 +53,5 @@ SELECT
     template_id,
     value
 FROM static_components sc
-WHERE sc.entity_id = entity_id
+WHERE sc.entity_id = $1
 $$;
