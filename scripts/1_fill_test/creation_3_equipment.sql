@@ -8,9 +8,26 @@ INSERT INTO public.types VALUES ('91d02727-e24f-5bc6-af91-3103a20b372a', '0e3196
 INSERT INTO public.types VALUES ('3006e6cc-1b0c-5cbd-a02a-d0eb9a6f3bf3', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', '21ecaea4-696d-4e7c-8a31-20522674552f', 'Equipment list', '{"type": "91d02727-e24f-5bc6-af91-3103a20b372a"}');
 INSERT INTO public.types VALUES ('7eacc3a6-1e03-5993-b64b-2cc13b9fba03', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', '46f3fe59-7eca-4529-b290-ed315e302e12', 'Starting equipment', '{"interface": {"items": "3006e6cc-1b0c-5cbd-a02a-d0eb9a6f3bf3"}}');
 INSERT INTO public.static_components_templates VALUES ('f2641311-dd7d-550d-b46f-c2cc70d76a8c', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'Starting equipment', 'Starting equipment of the class', '7eacc3a6-1e03-5993-b64b-2cc13b9fba03');
-INSERT INTO public.type_verification_scripts VALUES ('36968b80-7c4a-52ee-b659-43dc7904b966', '7eacc3a6-1e03-5993-b64b-2cc13b9fba03', '# Starting equipment of the first class: the fixed items plus, for each group
-# of the class, one of its options. A "pick" is any item of an equipment category.
+INSERT INTO public.type_verification_scripts VALUES ('36968b80-7c4a-52ee-b659-43dc7904b966', '7eacc3a6-1e03-5993-b64b-2cc13b9fba03', '# Starting equipment of the first class and of the background: the fixed items plus,
+# for each group of the class, one of its options. A "pick" is any item of an
+# equipment category.
 CLASS_TPL = "c1d8156c-ad1a-4df0-94e8-11dba7aae8f8"
+BACKGROUND_TPL = "028229bb-6d3d-5f10-9f35-24f08951376f"
+
+# background enum id -> fixed items, one pick per category
+BACKGROUND_EQUIPMENT = {
+ "049cce02-6b53-52fd-98a1-321a425fe15f": {
+  "name": "Acolyte",
+  "fixed": {
+   "27309739-c3e2-5350-92f7-a1b5e9b5c924": 1,
+   "a8a691cc-2754-5c9f-a70e-78f319fd86eb": 1
+  },
+  "fixed_text": "clothes-common, pouch",
+  "picks": [
+   "holy-symbols"
+  ]
+ }
+}
 
 # class enum id -> fixed items, groups of options
 # option = list of ["item", equipment enum id, count] / ["pick", category, count]
@@ -911,109 +928,109 @@ CLASS_EQUIPMENT = {
 
 # category -> equipment enum ids
 CATEGORIES = {
-    "arcane-foci": [
-        "ec1cefee-ae2b-5d3f-93e4-1d5bf1b49aef",
-        "acfec062-c61e-53ee-827a-1179c4e82039",
-        "73a26c70-6063-5ed0-9fc1-fd9da64efc3b",
-        "799da6d8-38e5-5038-871d-97d41a26e1e6",
-        "7418fa2b-7d3b-5b2e-a58e-835dc7e22a0f"
-    ],
-    "druidic-foci": [
-        "bf101975-3af3-5f45-8408-2ffa3c6a8d70",
-        "2a9b340a-e823-521a-bd36-8966f2edad88",
-        "9597b21d-bf0a-5411-a86d-bc30d6ef93ed",
-        "2e72ea8a-1bf5-54cf-aff7-97f5b2629f02"
-    ],
-    "holy-symbols": [
-        "a90a9711-283a-51bc-8d99-733fd7dedd14",
-        "5670c0e7-185f-56e5-8474-add76ee5e7e9",
-        "219aaee8-a908-5b29-841f-ade3a66e0abc"
-    ],
-    "martial-melee-weapons": [
-        "332f8e0a-f723-5edb-b2b6-bb3d125bd073",
-        "dd228573-ad23-5890-88d5-d665bbd6b568",
-        "6007bab8-4f83-5240-9edb-969cfa8f286a",
-        "38271001-d6f0-54f6-890d-dbc443efea4a",
-        "b1ab8eba-6ddc-5d6f-bdae-662ba1031d4c",
-        "cbd53cfc-2f62-5a50-8f65-20c6838cdbd7",
-        "311cb29d-9232-5aea-98f0-3474500fc12d",
-        "9050b891-5867-510a-b049-2b86e3b5c808",
-        "81238f39-3e0a-56a0-8562-ba71798aeeb2",
-        "626cf7a6-5f85-5842-b2c9-4cd22ecab95f",
-        "01463b10-f6cc-5eb5-b375-b4326a911f8a",
-        "ee282a36-660f-5cb2-9b97-e4c0b49870b7",
-        "3e03df59-2eb5-5877-a72c-105be441ccd2",
-        "7231b3fa-ef91-55ac-a7c1-08537ac8ad66",
-        "9f257e71-a652-5507-8ae9-98628e3ba972",
-        "8200f6d6-f73e-514f-b84f-4cac2d70317f",
-        "56b79185-4b57-5fa0-870b-cef623966797",
-        "a44279ab-bdd1-5c2e-a5eb-d73d2dbe3f3b"
-    ],
-    "martial-weapons": [
-        "332f8e0a-f723-5edb-b2b6-bb3d125bd073",
-        "dd228573-ad23-5890-88d5-d665bbd6b568",
-        "6007bab8-4f83-5240-9edb-969cfa8f286a",
-        "38271001-d6f0-54f6-890d-dbc443efea4a",
-        "b1ab8eba-6ddc-5d6f-bdae-662ba1031d4c",
-        "cbd53cfc-2f62-5a50-8f65-20c6838cdbd7",
-        "311cb29d-9232-5aea-98f0-3474500fc12d",
-        "9050b891-5867-510a-b049-2b86e3b5c808",
-        "81238f39-3e0a-56a0-8562-ba71798aeeb2",
-        "626cf7a6-5f85-5842-b2c9-4cd22ecab95f",
-        "01463b10-f6cc-5eb5-b375-b4326a911f8a",
-        "ee282a36-660f-5cb2-9b97-e4c0b49870b7",
-        "3e03df59-2eb5-5877-a72c-105be441ccd2",
-        "7231b3fa-ef91-55ac-a7c1-08537ac8ad66",
-        "9f257e71-a652-5507-8ae9-98628e3ba972",
-        "8200f6d6-f73e-514f-b84f-4cac2d70317f",
-        "56b79185-4b57-5fa0-870b-cef623966797",
-        "a44279ab-bdd1-5c2e-a5eb-d73d2dbe3f3b",
-        "54a7b777-21f6-5772-9c06-e672bb3e22b1",
-        "99a1f913-b77f-5db6-bda5-10f25727d598",
-        "fdbb57e1-42fd-5709-bd7a-f60c5b7e56eb",
-        "63ffb131-1094-5564-95d8-acaa120f27fc",
-        "2160cdde-34f6-58a4-9d64-9067104ad4f9"
-    ],
-    "musical-instruments": [
-        "78222b04-e9b6-5880-8369-5ac4ee97f083",
-        "5d0396b0-5dbd-5f54-89b9-05d9256ce95f",
-        "985ddfd3-c5ec-5764-b0ef-14b14e34dbbe",
-        "81a7f6b0-d58c-5841-90f7-c31e72b368f9",
-        "40fac4c0-648e-5780-98fb-248de6abb5a1",
-        "a2bfb777-fa79-559f-83bb-ddc84cc14409",
-        "095dff92-45fe-5e60-a00c-0e58e8ee326e",
-        "a1edf363-cebb-5d37-b9cc-dc2d22584b35",
-        "0f4ed5b8-ef05-5c39-ba25-709c786f2f65",
-        "fb878d44-6a5a-5bd4-863b-3b14398ac50c"
-    ],
-    "simple-melee-weapons": [
-        "ea18efb2-3f69-517b-a4cd-d3aca33d5280",
-        "cbef7ac9-e3a1-5009-86b2-a4e83f366c62",
-        "5627edea-9b09-54f4-b5b5-55edf162a4ec",
-        "6d3281bb-6b47-5538-9492-f45fc67b2613",
-        "59a0d4bb-e1d2-5489-878d-8f7ce7ff284a",
-        "962e580b-d254-56cd-8f91-16eebdb10f46",
-        "01cdfbea-ce97-537c-b7b2-35c781ffbe01",
-        "43728a82-9085-5fd0-a687-44a8781b8f33",
-        "7ba246f6-4853-5b18-ad8e-a6669211200f",
-        "57b7826d-5c46-5e75-8d3f-cd02c490869c"
-    ],
-    "simple-weapons": [
-        "ea18efb2-3f69-517b-a4cd-d3aca33d5280",
-        "cbef7ac9-e3a1-5009-86b2-a4e83f366c62",
-        "5627edea-9b09-54f4-b5b5-55edf162a4ec",
-        "6d3281bb-6b47-5538-9492-f45fc67b2613",
-        "59a0d4bb-e1d2-5489-878d-8f7ce7ff284a",
-        "962e580b-d254-56cd-8f91-16eebdb10f46",
-        "01cdfbea-ce97-537c-b7b2-35c781ffbe01",
-        "43728a82-9085-5fd0-a687-44a8781b8f33",
-        "7ba246f6-4853-5b18-ad8e-a6669211200f",
-        "57b7826d-5c46-5e75-8d3f-cd02c490869c",
-        "8a42fd26-4cf6-5e27-b12a-b072204e1599",
-        "747efb46-ce2c-5102-b3cd-1928871a9989",
-        "c6f17a0f-56cb-567a-a262-255794fb7243",
-        "bafddc20-dc38-56f3-93f4-148ebaa9f0e7"
-    ]
+ "arcane-foci": [
+  "ec1cefee-ae2b-5d3f-93e4-1d5bf1b49aef",
+  "acfec062-c61e-53ee-827a-1179c4e82039",
+  "73a26c70-6063-5ed0-9fc1-fd9da64efc3b",
+  "799da6d8-38e5-5038-871d-97d41a26e1e6",
+  "7418fa2b-7d3b-5b2e-a58e-835dc7e22a0f"
+ ],
+ "druidic-foci": [
+  "bf101975-3af3-5f45-8408-2ffa3c6a8d70",
+  "2a9b340a-e823-521a-bd36-8966f2edad88",
+  "9597b21d-bf0a-5411-a86d-bc30d6ef93ed",
+  "2e72ea8a-1bf5-54cf-aff7-97f5b2629f02"
+ ],
+ "holy-symbols": [
+  "a90a9711-283a-51bc-8d99-733fd7dedd14",
+  "5670c0e7-185f-56e5-8474-add76ee5e7e9",
+  "219aaee8-a908-5b29-841f-ade3a66e0abc"
+ ],
+ "martial-melee-weapons": [
+  "332f8e0a-f723-5edb-b2b6-bb3d125bd073",
+  "dd228573-ad23-5890-88d5-d665bbd6b568",
+  "6007bab8-4f83-5240-9edb-969cfa8f286a",
+  "38271001-d6f0-54f6-890d-dbc443efea4a",
+  "b1ab8eba-6ddc-5d6f-bdae-662ba1031d4c",
+  "cbd53cfc-2f62-5a50-8f65-20c6838cdbd7",
+  "311cb29d-9232-5aea-98f0-3474500fc12d",
+  "9050b891-5867-510a-b049-2b86e3b5c808",
+  "81238f39-3e0a-56a0-8562-ba71798aeeb2",
+  "626cf7a6-5f85-5842-b2c9-4cd22ecab95f",
+  "01463b10-f6cc-5eb5-b375-b4326a911f8a",
+  "ee282a36-660f-5cb2-9b97-e4c0b49870b7",
+  "3e03df59-2eb5-5877-a72c-105be441ccd2",
+  "7231b3fa-ef91-55ac-a7c1-08537ac8ad66",
+  "9f257e71-a652-5507-8ae9-98628e3ba972",
+  "8200f6d6-f73e-514f-b84f-4cac2d70317f",
+  "56b79185-4b57-5fa0-870b-cef623966797",
+  "a44279ab-bdd1-5c2e-a5eb-d73d2dbe3f3b"
+ ],
+ "martial-weapons": [
+  "332f8e0a-f723-5edb-b2b6-bb3d125bd073",
+  "dd228573-ad23-5890-88d5-d665bbd6b568",
+  "6007bab8-4f83-5240-9edb-969cfa8f286a",
+  "38271001-d6f0-54f6-890d-dbc443efea4a",
+  "b1ab8eba-6ddc-5d6f-bdae-662ba1031d4c",
+  "cbd53cfc-2f62-5a50-8f65-20c6838cdbd7",
+  "311cb29d-9232-5aea-98f0-3474500fc12d",
+  "9050b891-5867-510a-b049-2b86e3b5c808",
+  "81238f39-3e0a-56a0-8562-ba71798aeeb2",
+  "626cf7a6-5f85-5842-b2c9-4cd22ecab95f",
+  "01463b10-f6cc-5eb5-b375-b4326a911f8a",
+  "ee282a36-660f-5cb2-9b97-e4c0b49870b7",
+  "3e03df59-2eb5-5877-a72c-105be441ccd2",
+  "7231b3fa-ef91-55ac-a7c1-08537ac8ad66",
+  "9f257e71-a652-5507-8ae9-98628e3ba972",
+  "8200f6d6-f73e-514f-b84f-4cac2d70317f",
+  "56b79185-4b57-5fa0-870b-cef623966797",
+  "a44279ab-bdd1-5c2e-a5eb-d73d2dbe3f3b",
+  "54a7b777-21f6-5772-9c06-e672bb3e22b1",
+  "99a1f913-b77f-5db6-bda5-10f25727d598",
+  "fdbb57e1-42fd-5709-bd7a-f60c5b7e56eb",
+  "63ffb131-1094-5564-95d8-acaa120f27fc",
+  "2160cdde-34f6-58a4-9d64-9067104ad4f9"
+ ],
+ "musical-instruments": [
+  "78222b04-e9b6-5880-8369-5ac4ee97f083",
+  "5d0396b0-5dbd-5f54-89b9-05d9256ce95f",
+  "985ddfd3-c5ec-5764-b0ef-14b14e34dbbe",
+  "81a7f6b0-d58c-5841-90f7-c31e72b368f9",
+  "40fac4c0-648e-5780-98fb-248de6abb5a1",
+  "a2bfb777-fa79-559f-83bb-ddc84cc14409",
+  "095dff92-45fe-5e60-a00c-0e58e8ee326e",
+  "a1edf363-cebb-5d37-b9cc-dc2d22584b35",
+  "0f4ed5b8-ef05-5c39-ba25-709c786f2f65",
+  "fb878d44-6a5a-5bd4-863b-3b14398ac50c"
+ ],
+ "simple-melee-weapons": [
+  "ea18efb2-3f69-517b-a4cd-d3aca33d5280",
+  "cbef7ac9-e3a1-5009-86b2-a4e83f366c62",
+  "5627edea-9b09-54f4-b5b5-55edf162a4ec",
+  "6d3281bb-6b47-5538-9492-f45fc67b2613",
+  "59a0d4bb-e1d2-5489-878d-8f7ce7ff284a",
+  "962e580b-d254-56cd-8f91-16eebdb10f46",
+  "01cdfbea-ce97-537c-b7b2-35c781ffbe01",
+  "43728a82-9085-5fd0-a687-44a8781b8f33",
+  "7ba246f6-4853-5b18-ad8e-a6669211200f",
+  "57b7826d-5c46-5e75-8d3f-cd02c490869c"
+ ],
+ "simple-weapons": [
+  "ea18efb2-3f69-517b-a4cd-d3aca33d5280",
+  "cbef7ac9-e3a1-5009-86b2-a4e83f366c62",
+  "5627edea-9b09-54f4-b5b5-55edf162a4ec",
+  "6d3281bb-6b47-5538-9492-f45fc67b2613",
+  "59a0d4bb-e1d2-5489-878d-8f7ce7ff284a",
+  "962e580b-d254-56cd-8f91-16eebdb10f46",
+  "01cdfbea-ce97-537c-b7b2-35c781ffbe01",
+  "43728a82-9085-5fd0-a687-44a8781b8f33",
+  "7ba246f6-4853-5b18-ad8e-a6669211200f",
+  "57b7826d-5c46-5e75-8d3f-cd02c490869c",
+  "8a42fd26-4cf6-5e27-b12a-b072204e1599",
+  "747efb46-ce2c-5102-b3cd-1928871a9989",
+  "c6f17a0f-56cb-567a-a262-255794fb7243",
+  "bafddc20-dc38-56f3-93f4-148ebaa9f0e7"
+ ]
 }
 
 def combo_match(groups, idx, stock):
@@ -1090,6 +1107,22 @@ def validate_type(value, restrictions, component_list):
     data = CLASS_EQUIPMENT.get(classes["classes"][0].get("class"))
     if data == None:
         return None
+
+    # the background adds its fixed items and one pick per category
+    background = BACKGROUND_EQUIPMENT.get(component_list.get(BACKGROUND_TPL))
+    if background != None:
+        fixed = dict(data["fixed"])
+        for name, count in background["fixed"].items():
+            fixed[name] = fixed.get(name, 0) + count
+        groups = list(data["groups"])
+        for category in background["picks"]:
+            groups.append({"desc": "one item of " + category, "options": [[["pick", category, 1]]]})
+        data = {
+            "name": data["name"] + " and " + background["name"],
+            "fixed": fixed,
+            "fixed_text": ", ".join([t for t in [data["fixed_text"], background["fixed_text"]] if t != ""]),
+            "groups": groups,
+        }
 
     stock = {}
     for entry in value.get("items", []):
