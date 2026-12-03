@@ -1,0 +1,27 @@
+-- Sheet config: which components each block of the character sheet holds.
+-- Loaded after all_test.sql, which inserts the sheet (theme, blocks, grid). A
+-- component is a static template (the steps of the creation: static = true) or a
+-- dynamic template generated after the submit (static = false). The listed blocks
+-- get their components replaced, the others stay as they are.
+UPDATE public.character_sheet cs
+SET config = jsonb_set(cs.config, '{blocks}', (
+    SELECT jsonb_agg(
+        CASE WHEN m.components IS NULL THEN b.block
+             ELSE jsonb_set(b.block, '{components}', m.components) END
+        ORDER BY b.pos
+    )
+    FROM jsonb_array_elements(cs.config->'blocks') WITH ORDINALITY AS b(block, pos)
+    LEFT JOIN (VALUES
+        ('race', '[{"id": "3b26a121-0055-5309-86fa-5aba92a26614", "static": true}, {"id": "a6d527d0-2219-57b5-8955-1e0363365362", "static": true}, {"id": "f8d99c70-6c3e-50dd-b190-5775949abef9", "static": true}, {"id": "5f60b7ff-5f93-5b82-be4e-7bcb80777b23", "static": true}, {"id": "3629fd17-e6b5-5566-848a-1bb9f2a98ace", "static": true}]'::jsonb),
+        ('background', '[{"id": "028229bb-6d3d-5f10-9f35-24f08951376f", "static": true}]'::jsonb),
+        ('alignment', '[{"id": "435d1004-a38f-5d31-b02f-3d6f3d44e637", "static": true}]'::jsonb),
+        ('equipment', '[{"id": "f2641311-dd7d-550d-b46f-c2cc70d76a8c", "static": true}]'::jsonb),
+        ('attacks', '[{"id": "08e6a40e-4f5e-47f7-bd91-7118f4ce4d29", "static": true}, {"id": "95399172-0f43-4e10-8024-9c63c0373fc0", "static": true}, {"id": "a1083829-db88-5109-8a8b-7393815229a0", "static": true}, {"id": "219cbd1f-3720-58b4-96cb-f039601823d8", "static": true}, {"id": "80014ff5-872c-56fb-86e8-5e0187d284c7", "static": true}, {"id": "9677918a-2dc8-58d6-badb-95e9f3ce19e8", "static": true}, {"id": "e5c49b06-36e6-5653-aa05-d152c7ead3da", "static": true}, {"id": "fef33e98-f392-5e27-840b-ec40cb69fc9e", "static": true}]'::jsonb),
+        ('features', '[{"id": "0c9c9ab8-c65e-41f4-9207-282eab61f92e", "static": true}, {"id": "2606d343-6296-574d-9190-d68a3b72f91b", "static": true}, {"id": "df4c51c0-55e4-5242-9a29-b055b55db9d5", "static": true}, {"id": "eaa175c0-2db5-5eb7-b6ac-b897bb2b17bb", "static": true}]'::jsonb),
+        ('abilities', '[{"id": "a345c59c-4bea-4bef-b0e9-36d774d9111e", "static": true}, {"id": "c6d12c8a-ba74-5328-9357-474f4801cd53", "static": false}]'::jsonb),
+        ('proficiency', '[{"id": "9f9dc028-47e2-55c8-a2f9-da9043dc3466", "static": false}]'::jsonb),
+        ('speed', '[{"id": "7e842aea-7b9c-5c42-9965-843ca35cd6e8", "static": false}]'::jsonb),
+        ('proficiencies', '[{"id": "f17c1ea9-81fc-5b61-b776-8ba0628b17e8", "static": false}]'::jsonb)
+    ) AS m(id, components) ON m.id = b.block->>'id'
+))
+WHERE cs.ruleset_id = '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333';
