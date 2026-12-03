@@ -25,3 +25,36 @@ SET config = jsonb_set(cs.config, '{blocks}', (
     ) AS m(id, components) ON m.id = b.block->>'id'
 ))
 WHERE cs.ruleset_id = '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333';
+
+
+-- How the fields of each block are drawn (kind of chooser or number input): the
+-- "inputs" of a block are merged by the front into the metadata of its fields.
+-- "deep" targets a nested field by its name. Same values as the sheet config the
+-- front used to keep in a file.
+UPDATE public.character_sheet cs
+SET config = jsonb_set(cs.config, '{blocks}', (
+    SELECT jsonb_agg(
+        CASE WHEN m.inputs IS NULL THEN b.block
+             ELSE jsonb_set(b.block, '{inputs}', m.inputs) END
+        ORDER BY b.pos
+    )
+    FROM jsonb_array_elements(cs.config->'blocks') WITH ORDINALITY AS b(block, pos)
+    LEFT JOIN (VALUES
+        ('level', '{"display": "stepper"}'::jsonb),
+        ('class', '{"deep": {"class": {"display": "carousel"}, "level": {"display": "stepper"}}}'::jsonb),
+        ('xp', '{"display": "stepper"}'::jsonb),
+        ('proficiency', '{"display": "stepper"}'::jsonb),
+        ('saves', '{"display": "stepper"}'::jsonb),
+        ('armor', '{"display": "stepper"}'::jsonb),
+        ('initiative', '{"display": "stepper"}'::jsonb),
+        ('speed', '{"display": "stepper"}'::jsonb),
+        ('hp', '{"display": "stepper"}'::jsonb),
+        ('temp_hp', '{"display": "stepper"}'::jsonb),
+        ('hit_dice', '{"display": "stepper"}'::jsonb),
+        ('death_saves', '{"display": "stepper"}'::jsonb),
+        ('attacks', '{"display": "stepper"}'::jsonb),
+        ('traits', '{"display": "stepper"}'::jsonb),
+        ('features', '{"display": "carousel"}'::jsonb)
+    ) AS m(id, inputs) ON m.id = b.block->>'id'
+))
+WHERE cs.ruleset_id = '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333';
