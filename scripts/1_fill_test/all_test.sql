@@ -397,14 +397,22 @@ def validate_type(value, restrictions, component_list):
         return "hp must be between {} and {} for these classes (hit dice, con modifier {}) got {}".format(min_hp, max_hp, mod, value)
     return None
 ');
-INSERT INTO public.type_verification_scripts VALUES ('f08cb748-2931-43c6-8493-7f6f5684c6a3', '509b9865-a9e7-40e8-a7e0-071c7fda2f97', 'def validate_type(value, restrictions, component_list):
-    keys = ["dex","cha","int","str","wis","con"]
-    sum = 0
-    for key in keys:
-        sum += value[key]
-    max = component_list["127ffe19-a102-4a5f-bf10-7773fab04fd1"] * 6
-    if sum > max:
-        return "too much stats for level (only 6 points per level) got {} max {}".format(sum, max)
+INSERT INTO public.type_verification_scripts VALUES ('f08cb748-2931-43c6-8493-7f6f5684c6a3', '509b9865-a9e7-40e8-a7e0-071c7fda2f97', '# Base ability scores: point buy of the SRD 5e rules (before racial bonuses).
+# Every score is between 8 and 15 and the total cost is at most 27 points.
+# The standard array (15, 14, 13, 12, 10, 8) costs exactly 27 points.
+COSTS = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
+BUDGET = 27
+
+def validate_type(value, restrictions, component_list):
+    total = 0
+    for key in ["str", "dex", "con", "int", "wis", "cha"]:
+        score = value.get(key)
+        if type(score) != "int" or score not in COSTS:
+            return "{} must be between 8 and 15 before racial bonuses, got {}".format(key, score)
+        total += COSTS[score]
+    if total > BUDGET:
+        return "base stats cost {} points, the point buy budget is {}".format(total, BUDGET)
+    return None
 ');
 
 
