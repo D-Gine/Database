@@ -116,6 +116,7 @@ def generate_type(restrictions, component_list):
             result.append(lang)
     return result
 ');
+-- all_test.sql already inserts a (weaker) script for this type: ours replaces it
 INSERT INTO public.type_verification_scripts VALUES ('a00dba1e-69ab-5b6f-b352-b451520e8fd8', 'd9e3f6a4-5c71-40ad-9e43-8b2c9f7a3d56', '# The class levels must add up to the character level, a class is listed once.
 LEVEL_TPL = "127ffe19-a102-4a5f-bf10-7773fab04fd1"
 
@@ -132,7 +133,8 @@ def validate_type(value, restrictions, component_list):
     if type(level) == "int" and total != level:
         return "class levels add up to {} but the character level is {}".format(total, level)
     return None
-');
+')
+ON CONFLICT (argument_type) DO UPDATE SET script = EXCLUDED.script;
 INSERT INTO public.component_dependency VALUES ('127ffe19-a102-4a5f-bf10-7773fab04fd1', '9f9dc028-47e2-55c8-a2f9-da9043dc3466');
 INSERT INTO public.component_dependency VALUES ('3b26a121-0055-5309-86fa-5aba92a26614', '7e842aea-7b9c-5c42-9965-843ca35cd6e8');
 INSERT INTO public.component_dependency VALUES ('a345c59c-4bea-4bef-b0e9-36d774d9111e', 'c6d12c8a-ba74-5328-9357-474f4801cd53');
