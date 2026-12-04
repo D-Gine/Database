@@ -349,11 +349,12 @@ INSERT INTO public.type_verification_scripts VALUES ('55f1e88d-674a-47fe-bd88-39
     return None');
 INSERT INTO public.type_verification_scripts VALUES ('675cc168-7659-46c4-815d-805b4f172c61', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'def validate_type(value, restrictions, component_list):
     return None');
-INSERT INTO public.type_verification_scripts VALUES ('79e18e0a-3ac8-4bd4-a020-2c364378baa4', '01858199-d256-4071-90da-c212704bd7da', 'result = proutopipi');
+INSERT INTO public.type_verification_scripts VALUES ('79e18e0a-3ac8-4bd4-a020-2c364378baa4', '01858199-d256-4071-90da-c212704bd7da', 'def validate_type(value, restrictions, component_list):
+    return None');
 INSERT INTO public.type_verification_scripts VALUES ('33444d31-6bf9-4441-97c8-19ed2548b4d5', '46f3fe59-7eca-4529-b290-ed315e302e12', 'def validate_type(value, restrictions, component_list):
     return None');
 INSERT INTO public.type_verification_scripts VALUES ('d193655c-a647-4f30-a93d-f5509be87a9f', '6d08852f-9eec-479b-b03d-f1318b3161a8', '# Max hp from the hit dice of the classes and the constitution modifier
-# (racial bonuses and half-elf choices included). Min: the first level is the max
+# (racial bonuses, half-elf choices and the hill dwarf toughness included). Min: the first level is the max
 # of the first die, every other level gives at least 1 hp.
 CLASS_TPL = "c1d8156c-ad1a-4df0-94e8-11dba7aae8f8"
 LEVEL_TPL = "127ffe19-a102-4a5f-bf10-7773fab04fd1"
@@ -369,6 +370,8 @@ SUBRACE_TPLS = ["a6d527d0-2219-57b5-8955-1e0363365362", "f8d99c70-6c3e-50dd-b190
 
 # class enum id -> hit die
 HIT_DIE = {"d10cb1b0-cce8-50d1-b87b-4fe07cb0a9d0": 12, "1c2cef43-d65a-5928-abe2-e55a42f9c338": 8, "f403c852-de2f-5c7a-a64a-395f2a2fd205": 8, "784109dc-7d59-539e-ad3e-f17df258e20b": 8, "9b016cc7-a2f1-5c75-8d4f-8442b64c57e8": 10, "b30ca59b-6fb3-544a-8c61-7eb4d8d4c8e0": 8, "0a36d7f7-f6ce-58e1-adfc-3defbcc140ca": 10, "45f6b04b-bdc2-59d6-ad09-befc91734d86": 10, "61f4514b-b2f9-573c-9e42-a39f5cf41dc2": 8, "ca5ada7e-8799-5edf-8389-31238fc95724": 6, "5cf1b3b8-e559-569c-8b0a-37123cea5c43": 8, "6d25954b-3fb8-5b2c-9d82-fcea41264407": 6}
+# subrace enum id -> extra hp per level (Dwarven Toughness)
+HP_PER_LEVEL = {"68194cd7-8c88-591d-8503-609f19560e19": 1}
 
 # race / subrace enum id -> ability bonuses
 BONUSES = {"3c48ab45-88ec-587f-bd5b-b74171650c24": {"str": 2, "cha": 1}, "5b88acf3-fa26-56a6-8d53-407d391712c6": {"con": 2}, "c0a22c17-2cd6-54c2-9838-b1399122052c": {"dex": 2}, "767c0a61-4e63-5aec-8bcc-e8ed80994eda": {"int": 2}, "1af969f3-4ae9-5d6b-96c0-c88128fc4868": {"cha": 2}, "83ffa1e0-5364-5f27-a32d-a8e36e0c6e36": {"str": 2, "con": 1}, "9a0234ed-fe5d-595c-85ea-7958f6959cfa": {"dex": 2}, "daef5906-3629-59e9-85d4-6658ba3542fb": {"str": 1, "dex": 1, "con": 1, "int": 1, "wis": 1, "cha": 1}, "87ab3a49-f4b3-5675-8748-7876be30b3f7": {"int": 1, "cha": 2}, "085a6142-f44e-52d7-b4ed-b7dc72f2f87d": {"int": 1}, "68194cd7-8c88-591d-8503-609f19560e19": {"wis": 1}, "15d08c10-bd90-5b93-8fc6-7466daea7a1d": {"cha": 1}, "e89964b5-5eda-5e4b-aea4-038bb7d1067d": {"con": 1}}
@@ -426,8 +429,12 @@ def validate_type(value, restrictions, component_list):
 
     mod = modifier(final_scores(component_list).get("con", 10))
 
-    max_hp = max(dice_sum + total * mod, total)
-    min_hp = max(1, first_die + mod) + (total - 1) * max(1, 1 + mod)
+    bonus = 0
+    for tpl in SUBRACE_TPLS:
+        bonus += HP_PER_LEVEL.get(component_list.get(tpl), 0)
+
+    max_hp = max(dice_sum + total * mod, total) + total * bonus
+    min_hp = max(1, first_die + mod) + (total - 1) * max(1, 1 + mod) + total * bonus
     if value > max_hp or value < min_hp:
         return "hp must be between {} and {} for these classes (hit dice, con modifier {}) got {}".format(min_hp, max_hp, mod, value)
     return None
