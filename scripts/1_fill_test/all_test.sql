@@ -323,6 +323,15 @@ INSERT INTO public.type_generation_scripts VALUES ('abc1f08d-4816-4abc-b279-1e58
 --
 
 INSERT INTO public.type_verification_scripts VALUES ('c3856f83-a2b9-41ef-bd0f-211fe2cff984', '6109eca7-5b21-4c5f-906c-ae882ceb353c', 'result = arg.is_email() // exemple');
+INSERT INTO public.type_verification_scripts VALUES ('db3634ae-b3df-4284-bba1-44259a9f1913',	'd9e3f6a4-5c71-40ad-9e43-8b2c9f7a3d56',	'def validate_type(value, restrictions, component_list):
+    level = component_list[""127ffe19-a102-4a5f-bf10-7773fab04fd1"]
+    count = 0
+    for cls in value["classes"]:
+        count += cls["level"]
+    if count > level:
+        return "classes levels sum cannot be higher than the character level"
+    return None'
+);
 INSERT INTO public.type_verification_scripts VALUES ('8d9a969e-2c23-4465-b7f8-fa279bf6ae28', '458b7c0a-6cc8-4108-ac23-850af12ed2b7', 'def validate_type(value, restrictions, component_list):
     return None');
 INSERT INTO public.type_verification_scripts VALUES ('c7093e07-cc89-4f4d-aac0-cc78c1e1dc45', 'f79c6225-baf0-45af-81c6-8eb45d1a961f', 'def validate_type(value, restrictions, component_list):

@@ -7,7 +7,8 @@ DECLARE
 BEGIN
     SELECT
         jsonb_build_object(
-            'id', id,
+            'type_id', target_type_id,
+            'base_type_id', id,
             'base', name,
             'restrictions', restrictions
         ) INTO result
