@@ -445,7 +445,7 @@ def validate_type(value, restrictions, component_list):
     max_hp = max(dice_sum + total * mod, total) + total * bonus
     min_hp = max(1, first_die + mod) + (total - 1) * max(1, 1 + mod) + total * bonus
     if value > max_hp or value < min_hp:
-        return "hp must be between {} and {} for these classes (hit dice, con modifier {}) got {}".format(min_hp, max_hp, mod, value)
+        return "hit points must be between {} and {} for these classes (hit dice and Constitution modifier {}), got {}".format(min_hp, max_hp, mod, value)
     return None
 ');
 INSERT INTO public.type_verification_scripts VALUES ('f08cb748-2931-43c6-8493-7f6f5684c6a3', '509b9865-a9e7-40e8-a7e0-071c7fda2f97', '# Base ability scores: point buy of the SRD 5e rules (before racial bonuses).
@@ -453,13 +453,15 @@ INSERT INTO public.type_verification_scripts VALUES ('f08cb748-2931-43c6-8493-7f
 # The standard array (15, 14, 13, 12, 10, 8) costs exactly 27 points.
 COSTS = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
 BUDGET = 27
+# names shown to the player (same as the labels of the sheet)
+NAMES = {"str": "Force", "dex": "Dextérité", "con": "Constitution", "int": "Intelligence", "wis": "Sagesse", "cha": "Charisme"}
 
 def validate_type(value, restrictions, component_list):
     total = 0
     for key in ["str", "dex", "con", "int", "wis", "cha"]:
         score = value.get(key)
         if type(score) != "int" or score not in COSTS:
-            return "{} must be between 8 and 15 before racial bonuses, got {}".format(key, score)
+            return "{} must be between 8 and 15 before racial bonuses, got {}".format(NAMES[key], score if score != None else "nothing")
         total += COSTS[score]
     if total > BUDGET:
         return "base stats cost {} points, the point buy budget is {}".format(total, BUDGET)
