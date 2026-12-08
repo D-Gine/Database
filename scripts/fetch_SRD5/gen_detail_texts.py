@@ -200,9 +200,9 @@ with open(OUT, "w", encoding="utf-8") as f:
     )
     for kind, name, desc in rows:
         f.write(
-            "UPDATE enums SET description = " + q(desc) + "\n"
+            "UPDATE public.enums SET description = " + q(desc) + "\n"
             f"WHERE ruleset_id = '{RULESET}' AND name = {q(name)}\n"
-            "  AND id IN (SELECT l.enum_id FROM link_enums_tags l JOIN tags t ON t.id = l.tag_id "
+            "  AND id IN (SELECT l.enum_id FROM public.link_enums_tags l JOIN public.tags t ON t.id = l.tag_id "
             f"WHERE t.tag = '{kind}');\n\n"
         )
 print(len(rows), "updates")
