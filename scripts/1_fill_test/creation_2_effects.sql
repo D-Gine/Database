@@ -135,6 +135,16 @@ def validate_type(value, restrictions, component_list):
     return None
 ')
 ON CONFLICT (argument_type) DO UPDATE SET script = EXCLUDED.script;
+INSERT INTO public.type_generation_scripts VALUES ('7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c11', 'd9e3f6a4-5c71-40ad-9e43-8b2c9f7a3d56', '# Classes: single class (Fighter) with level equal to the character level.
+LEVEL_TPL = "127ffe19-a102-4a5f-bf10-7773fab04fd1"
+DEFAULT_CLASS = "9b016cc7-a2f1-5c75-8d4f-8442b64c57e8"
+
+def generate_type(restrictions, component_list):
+    level = component_list.get(LEVEL_TPL)
+    if type(level) != "int" or level < 1:
+        level = 1
+    return {"classes": [{"class": DEFAULT_CLASS, "level": level}]}
+');
 INSERT INTO public.component_dependency VALUES ('127ffe19-a102-4a5f-bf10-7773fab04fd1', '9f9dc028-47e2-55c8-a2f9-da9043dc3466');
 INSERT INTO public.component_dependency VALUES ('3b26a121-0055-5309-86fa-5aba92a26614', '7e842aea-7b9c-5c42-9965-843ca35cd6e8');
 INSERT INTO public.component_dependency VALUES ('a345c59c-4bea-4bef-b0e9-36d774d9111e', 'c6d12c8a-ba74-5328-9357-474f4801cd53');
