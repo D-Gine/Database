@@ -42,6 +42,22 @@ for script in load_classes load_subclasses load_features load_spells load_equipm
   "$PY" "$script.py"
 done
 
+# The loaders above write the short SRD description of every enum. The detailed texts shown in the
+# sheet (classes, races, backgrounds, languages, skills, abilities, spells) are UPDATEs kept in
+# 1_fill_test: they are applied here, after the loaders, otherwise a reload would overwrite them
+# (and the seed.sql dumped below would carry the short texts).
+TEXTS_DIR="../1_fill_test"
+if [[ "$SKIP_FETCH" -eq 0 ]]; then
+  for script in gen_detail_texts gen_spell_texts; do
+    echo "== $script"
+    "$PY" "$script.py"
+  done
+fi
+for file in creation_9d_detail_texts creation_9h_spell_texts; do
+  echo "== $TEXTS_DIR/$file.sql"
+  docker exec -i "$CONTAINER" psql -q -v ON_ERROR_STOP=1 -U "$DB_USER" -d "$DB_NAME" < "$TEXTS_DIR/$file.sql"
+done
+
 if [[ "$SEED" -eq 1 ]]; then
   SEED_DIR="../1_fill_srd"
   echo "== $SEED_DIR/seed.sql"
