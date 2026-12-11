@@ -6,6 +6,8 @@ from pathlib import Path
 import psycopg
 from psycopg.types.json import Jsonb
 
+from lib import simplify
+
 RULESET_ID = "0e3196a0-f8d8-444f-a6b6-d5f6f81f6333"
 NS = uuid.UUID(RULESET_ID)
 DATA = Path(__file__).parent / "data" / "srd2014"
@@ -52,6 +54,11 @@ def main():
                 "spellcasting_ability": (c.get("spellcasting") or {})
                 .get("spellcasting_ability", {})
                 .get("index"),
+                "starting_equipment": simplify(c.get("starting_equipment", [])),
+                "starting_equipment_options": simplify(c.get("starting_equipment_options", [])),
+                "proficiency_choices": simplify(c.get("proficiency_choices", [])),
+                "multi_classing": simplify(c.get("multi_classing", {})),
+                "spellcasting": simplify(c.get("spellcasting")),
                 "levels": [
                     {
                         "level": l["level"],

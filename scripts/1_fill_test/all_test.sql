@@ -170,7 +170,10 @@ INSERT INTO public.next_scripts VALUES ('bc99527e-a6d2-4634-9b5a-8861519bf194', 
 #   node_values[CLASS_NODE] = {"classes": [{"class": enum_id, "level": n}, ...]}
 #   Return None while the next node cannot be determined.
 CLASS_NODE = "5add1a83-bd43-4385-b04a-c3797138d684"
-STATS_NODE = "4fbb7e27-8e26-47dd-bea1-f687cc4a98db"
+CLASS_SKILLS_NODE = "2851b761-8e1c-5323-824d-fc2d2f880729"
+
+# these classes get their first spells at level 2
+SPELLS_FROM_LEVEL_2 = ["0a36d7f7-f6ce-58e1-adfc-3defbcc140ca", "45f6b04b-bdc2-59d6-ad09-befc91734d86"]
 
 def is_node_in_tree(node_id, current_tree):
     tree = current_tree
@@ -207,10 +210,12 @@ def get_next_node(node_values, current_tree, target_node, params):
         block = possibilities.get(entry.get("class"))
         if block == None:
             continue
+        if entry.get("class") in SPELLS_FROM_LEVEL_2 and entry.get("level", 1) < 2:
+            continue
         if not is_node_in_tree(block, current_tree):
             return block
 
-    return STATS_NODE
+    return CLASS_SKILLS_NODE
 ');
 INSERT INTO public.next_scripts VALUES ('8640865c-9493-4d58-9f32-ce875241b9ab', '
 def get_next_node(node_values, current_tree, target_node, params):
@@ -225,6 +230,7 @@ def get_next_node(node_values, current_tree, target_node, params):
 -- Dependencies: 220
 -- Data for Name: nodes; Type: TABLE DATA; Schema: public; Owner: prout
 --
+
 
 INSERT INTO public.nodes VALUES ('5add1a83-bd43-4385-b04a-c3797138d684', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', 'c1d8156c-ad1a-4df0-94e8-11dba7aae8f8', 'bc99527e-a6d2-4634-9b5a-8861519bf194', '{}');
 INSERT INTO public.nodes VALUES ('5b76ec32-3f44-402c-80c7-27716cce8492', '0e3196a0-f8d8-444f-a6b6-d5f6f81f6333', '08e6a40e-4f5e-47f7-bd91-7118f4ce4d29', 'bc99527e-a6d2-4634-9b5a-8861519bf194', '{}');
@@ -352,23 +358,114 @@ INSERT INTO public.type_verification_scripts VALUES ('55f1e88d-674a-47fe-bd88-39
     return None');
 INSERT INTO public.type_verification_scripts VALUES ('675cc168-7659-46c4-815d-805b4f172c61', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'def validate_type(value, restrictions, component_list):
     return None');
-INSERT INTO public.type_verification_scripts VALUES ('79e18e0a-3ac8-4bd4-a020-2c364378baa4', '01858199-d256-4071-90da-c212704bd7da', 'result = proutopipi');
+INSERT INTO public.type_verification_scripts VALUES ('79e18e0a-3ac8-4bd4-a020-2c364378baa4', '01858199-d256-4071-90da-c212704bd7da', 'def validate_type(value, restrictions, component_list):
+    return None');
 INSERT INTO public.type_verification_scripts VALUES ('33444d31-6bf9-4441-97c8-19ed2548b4d5', '46f3fe59-7eca-4529-b290-ed315e302e12', 'def validate_type(value, restrictions, component_list):
     return None');
-INSERT INTO public.type_verification_scripts VALUES ('d193655c-a647-4f30-a93d-f5509be87a9f', '6d08852f-9eec-479b-b03d-f1318b3161a8', 'def validate_type(value, restrictions, component_list):
-    max = component_list["127ffe19-a102-4a5f-bf10-7773fab04fd1"] * 5
-    if value >  max:
-        return "too much hps for level (only 5 hp per level) got {} max {}".format(value,  max)
+INSERT INTO public.type_verification_scripts VALUES ('d193655c-a647-4f30-a93d-f5509be87a9f', '6d08852f-9eec-479b-b03d-f1318b3161a8', '# Max hp from the hit dice of the classes and the constitution modifier
+# (racial bonuses, half-elf choices and the hill dwarf toughness included). Min: the first level is the max
+# of the first die, every other level gives at least 1 hp.
+CLASS_TPL = "c1d8156c-ad1a-4df0-94e8-11dba7aae8f8"
+LEVEL_TPL = "127ffe19-a102-4a5f-bf10-7773fab04fd1"
+STATS_TPL = "a345c59c-4bea-4bef-b0e9-36d774d9111e"
+RACE_TPL = "3b26a121-0055-5309-86fa-5aba92a26614"
+BACKGROUND_TPL = "028229bb-6d3d-5f10-9f35-24f08951376f"
+EQUIPMENT_TPL = "f2641311-dd7d-550d-b46f-c2cc70d76a8c"
+HALF_ELF_TPL = "7c85076e-c58e-5c91-9ae1-845b935cfebd"
+EXTRA_LANG_TPL = "a930fb54-de83-5836-802d-d047727ff641"
+CLASS_SKILLS_TPL = "d76e7356-aa26-5d9e-8ebf-56d02d617ae9"
+BG_LANG_TPL = "e579ce36-6894-5abb-bb49-426bebe2d936"
+SUBRACE_TPLS = ["a6d527d0-2219-57b5-8955-1e0363365362", "f8d99c70-6c3e-50dd-b190-5775949abef9", "5f60b7ff-5f93-5b82-be4e-7bcb80777b23", "3629fd17-e6b5-5566-848a-1bb9f2a98ace"]
+
+# class enum id -> hit die
+HIT_DIE = {"d10cb1b0-cce8-50d1-b87b-4fe07cb0a9d0": 12, "1c2cef43-d65a-5928-abe2-e55a42f9c338": 8, "f403c852-de2f-5c7a-a64a-395f2a2fd205": 8, "784109dc-7d59-539e-ad3e-f17df258e20b": 8, "9b016cc7-a2f1-5c75-8d4f-8442b64c57e8": 10, "b30ca59b-6fb3-544a-8c61-7eb4d8d4c8e0": 8, "0a36d7f7-f6ce-58e1-adfc-3defbcc140ca": 10, "45f6b04b-bdc2-59d6-ad09-befc91734d86": 10, "61f4514b-b2f9-573c-9e42-a39f5cf41dc2": 8, "ca5ada7e-8799-5edf-8389-31238fc95724": 6, "5cf1b3b8-e559-569c-8b0a-37123cea5c43": 8, "6d25954b-3fb8-5b2c-9d82-fcea41264407": 6}
+# subrace enum id -> extra hp per level (Dwarven Toughness)
+HP_PER_LEVEL = {"68194cd7-8c88-591d-8503-609f19560e19": 1}
+
+# race / subrace enum id -> ability bonuses
+BONUSES = {"3c48ab45-88ec-587f-bd5b-b74171650c24": {"str": 2, "cha": 1}, "5b88acf3-fa26-56a6-8d53-407d391712c6": {"con": 2}, "c0a22c17-2cd6-54c2-9838-b1399122052c": {"dex": 2}, "767c0a61-4e63-5aec-8bcc-e8ed80994eda": {"int": 2}, "1af969f3-4ae9-5d6b-96c0-c88128fc4868": {"cha": 2}, "83ffa1e0-5364-5f27-a32d-a8e36e0c6e36": {"str": 2, "con": 1}, "9a0234ed-fe5d-595c-85ea-7958f6959cfa": {"dex": 2}, "daef5906-3629-59e9-85d4-6658ba3542fb": {"str": 1, "dex": 1, "con": 1, "int": 1, "wis": 1, "cha": 1}, "87ab3a49-f4b3-5675-8748-7876be30b3f7": {"int": 1, "cha": 2}, "085a6142-f44e-52d7-b4ed-b7dc72f2f87d": {"int": 1}, "68194cd7-8c88-591d-8503-609f19560e19": {"wis": 1}, "15d08c10-bd90-5b93-8fc6-7466daea7a1d": {"cha": 1}, "e89964b5-5eda-5e4b-aea4-038bb7d1067d": {"con": 1}}
+# ability enum id -> key of the base stats
+ABILITY_KEY = {"1c708f64-e666-5e37-8ba5-50fb38e38315": "cha", "24822b42-1c6e-5269-b249-d0922da58d66": "con", "34f2640f-29e5-51e7-bea0-415f32fbefe4": "dex", "72597585-5881-5f1a-b0cc-aea874e0d4c7": "int", "b38359bf-0d65-5605-ac93-d6439db4e25f": "str", "c2a5e2a7-27fe-5945-8650-0fd5a44fab53": "wis"}
+
+# Base stats + racial bonuses (race, subrace, half-elf choices), capped at 20.
+# Empty while the base stats are not chosen yet.
+def final_scores(component_list):
+    stats = component_list.get(STATS_TPL)
+    if type(stats) != "dict":
+        return {}
+    result = {}
+    for key, score in stats.items():
+        result[key] = score
+    for tpl in [RACE_TPL] + SUBRACE_TPLS:
+        chosen = component_list.get(tpl)
+        if type(chosen) != "string":
+            continue
+        for key, bonus in BONUSES.get(chosen, {}).items():
+            result[key] = result.get(key, 0) + bonus
+    half = component_list.get(HALF_ELF_TPL)
+    if type(half) == "dict":
+        for ability in half.get("bonuses", []):
+            key = ABILITY_KEY.get(ability)
+            if key != None:
+                result[key] = result.get(key, 0) + 1
+    final = {}
+    for key, score in result.items():
+        final[key] = min(score, 20)
+    return final
+
+def modifier(score):
+    return (score - 10) // 2
+
+def validate_type(value, restrictions, component_list):
+    classes = component_list.get(CLASS_TPL)
+    if type(classes) != "dict":
+        return None
+    entries = classes.get("classes", [])
+    if len(entries) == 0:
+        return None
+
+    total = 0
+    dice_sum = 0
+    for entry in entries:
+        die = HIT_DIE.get(entry.get("class"))
+        if die == None:
+            return None
+        total += entry.get("level", 0)
+        dice_sum += die * entry.get("level", 0)
+    if total < 1:
+        return None
+    first_die = HIT_DIE[entries[0]["class"]]
+
+    mod = modifier(final_scores(component_list).get("con", 10))
+
+    bonus = 0
+    for tpl in SUBRACE_TPLS:
+        bonus += HP_PER_LEVEL.get(component_list.get(tpl), 0)
+
+    max_hp = max(dice_sum + total * mod, total) + total * bonus
+    min_hp = max(1, first_die + mod) + (total - 1) * max(1, 1 + mod) + total * bonus
+    if value > max_hp or value < min_hp:
+        return "hit points must be between {} and {} for these classes (hit dice and Constitution modifier {}), got {}".format(min_hp, max_hp, mod, value)
     return None
 ');
-INSERT INTO public.type_verification_scripts VALUES ('f08cb748-2931-43c6-8493-7f6f5684c6a3', '509b9865-a9e7-40e8-a7e0-071c7fda2f97', 'def validate_type(value, restrictions, component_list):
-    keys = ["dex","cha","int","str","wis","con"]
-    sum = 0
-    for key in keys:
-        sum += value[key]
-    max = component_list["127ffe19-a102-4a5f-bf10-7773fab04fd1"] * 6
-    if sum > max:
-        return "too much stats for level (only 6 points per level) got {} max {}".format(sum, max)
+INSERT INTO public.type_verification_scripts VALUES ('f08cb748-2931-43c6-8493-7f6f5684c6a3', '509b9865-a9e7-40e8-a7e0-071c7fda2f97', '# Base ability scores: point buy of the SRD 5e rules (before racial bonuses).
+# Every score is between 8 and 15 and the total cost is at most 27 points.
+# The standard array (15, 14, 13, 12, 10, 8) costs exactly 27 points.
+COSTS = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
+BUDGET = 27
+# names shown to the player (same as the labels of the sheet)
+NAMES = {"str": "Force", "dex": "Dextérité", "con": "Constitution", "int": "Intelligence", "wis": "Sagesse", "cha": "Charisme"}
+
+def validate_type(value, restrictions, component_list):
+    total = 0
+    for key in ["str", "dex", "con", "int", "wis", "cha"]:
+        score = value.get(key)
+        if type(score) != "int" or score not in COSTS:
+            return "{} must be between 8 and 15 before racial bonuses, got {}".format(NAMES[key], score if score != None else "nothing")
+        total += COSTS[score]
+    if total > BUDGET:
+        return "base stats cost {} points, the point buy budget is {}".format(total, BUDGET)
+    return None
 ');
 
 

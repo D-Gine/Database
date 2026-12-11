@@ -10,6 +10,8 @@ def main():
 
         for s in spells:
             tags = [spell_tag] + [tag_id(cur, c["index"]) for c in s.get("classes", [])]
+            # told apart by the spell steps of the creation (cantrips / leveled spells)
+            tags.append(tag_id(cur, "cantrip" if s["level"] == 0 else "leveled-spell"))
             metadata = {
                 "index": s["index"],
                 "level": s["level"],
@@ -33,7 +35,7 @@ def main():
                 cur,
                 "spell",
                 s["index"],
-                s["name"],
+                s["name"] if s["level"] == 0 else f'{s["level"]} · {s["name"]}',
                 "\n\n".join(s.get("desc", [])),
                 metadata,
                 tags,

@@ -8,6 +8,23 @@ BASE = "https://www.dnd5eapi.co"
 OUT = Path(__file__).parent / "data" / "srd2014"
 WORKERS = 5
 
+# data used by the character creation
+REFERENCE_RESOURCES = [
+    "ability-scores",
+    "skills",
+    "proficiencies",
+    "languages",
+    "alignments",
+    "backgrounds",
+    "equipment-categories",
+    "feats",
+    "weapon-properties",
+    "damage-types",
+    "magic-schools",
+    "magic-items",
+    "conditions",
+]
+
 
 def get(path):
     r = requests.get(BASE + path, timeout=30)
@@ -52,6 +69,9 @@ def main():
     fetch_resource("races")
     fetch_resource("subraces")
     fetch_resource("traits")
+
+    for name in REFERENCE_RESOURCES:
+        fetch_resource(name)
 
 
 if __name__ == "__main__":

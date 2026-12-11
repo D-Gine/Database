@@ -18,7 +18,13 @@ def connect():
 
 
 def read(name):
-    return json.loads((DATA / name).read_text(encoding="utf-8"))
+    path = DATA / name
+    if not path.exists():
+        raise SystemExit(
+            f"{name} not found in {DATA}: run run_all.sh without --skip-fetch "
+            "to download the SRD data first"
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def tag_id(cur, tag):
