@@ -331,6 +331,142 @@ INSERT INTO public.static_components VALUES ('c7d7153d-9e67-4868-b674-532d1796ff
 
 INSERT INTO public.type_generation_scripts VALUES ('abc1f08d-4816-4abc-b279-1e58fd873c89', '830ed1a0-2dcb-4b01-b7e8-6e8fb419ef97', 'def generate_type(restrictions, component_list):
     return component_list["973937ff-bf06-4fb7-8363-a4a0d35ad511"]');
+INSERT INTO public.type_generation_scripts VALUES ('7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c01', '6109eca7-5b21-4c5f-906c-ae882ceb353c', 'def generate_type(restrictions, component_list):
+    return "test@example.com"
+');
+INSERT INTO public.type_generation_scripts VALUES ('7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c02', '458b7c0a-6cc8-4108-ac23-850af12ed2b7', 'def generate_type(restrictions, component_list):
+    if type(restrictions) != "dict":
+        return 0
+    min_val = restrictions.get("min")
+    max_val = restrictions.get("max")
+    if type(min_val) == "int" and type(max_val) == "int":
+        return (min_val + max_val) // 2
+    if type(min_val) == "int":
+        return min_val
+    if type(max_val) == "int":
+        return max_val
+    return 0
+');
+INSERT INTO public.type_generation_scripts VALUES ('7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c03', 'f79c6225-baf0-45af-81c6-8eb45d1a961f', 'def generate_type(restrictions, component_list):
+    if type(restrictions) != "dict":
+        return 10
+    min_val = restrictions.get("min")
+    max_val = restrictions.get("max")
+    if type(min_val) == "int" and type(max_val) == "int":
+        return (min_val + max_val) // 2
+    if type(min_val) == "int":
+        return min_val
+    if type(max_val) == "int":
+        return max_val
+    return 10
+');
+INSERT INTO public.type_generation_scripts VALUES ('7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c04', '517bf0f4-ec17-4f0b-aa9f-25d78d1468c9', 'def generate_type(restrictions, component_list):
+    if type(restrictions) != "dict":
+        return 10
+    min_val = restrictions.get("min")
+    max_val = restrictions.get("max")
+    if type(min_val) == "int" and type(max_val) == "int":
+        return (min_val + max_val) // 2
+    if type(min_val) == "int":
+        return min_val
+    if type(max_val) == "int":
+        return max_val
+    return 10
+');
+INSERT INTO public.type_generation_scripts VALUES ('7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c05', '21ecaea4-696d-4e7c-8a31-20522674552f', 'def generate_type(restrictions, component_list):
+    return []
+');
+INSERT INTO public.type_generation_scripts VALUES ('7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c06', 'b4258b56-81d6-4a03-84a1-0edab70281f4', 'def generate_type(restrictions, component_list):
+    return ""
+');
+INSERT INTO public.type_generation_scripts VALUES ('7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c07', '01858199-d256-4071-90da-c212704bd7da', 'def generate_type(restrictions, component_list):
+    if type(restrictions) != "dict":
+        return "text"
+    min_len = restrictions.get("min_length")
+    max_len = restrictions.get("max_length")
+    target_len = 4
+    if type(min_len) == "int" and target_len < min_len:
+        target_len = min_len
+    if type(max_len) == "int" and target_len > max_len:
+        target_len = max_len
+    if target_len <= 0:
+        return ""
+    return "a" * target_len
+');
+INSERT INTO public.type_generation_scripts VALUES ('7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c08', '46f3fe59-7eca-4529-b290-ed315e302e12', 'def generate_type(restrictions, component_list):
+    return {}
+');
+INSERT INTO public.type_generation_scripts VALUES ('7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c09', '6d08852f-9eec-479b-b03d-f1318b3161a8', '# Max hp from the hit dice of the classes and the constitution modifier
+# (racial bonuses, half-elf choices and the hill dwarf toughness included). Min: the first level is the max
+# of the first die, every other level gives at least 1 hp.
+CLASS_TPL = "c1d8156c-ad1a-4df0-94e8-11dba7aae8f8"
+STATS_TPL = "a345c59c-4bea-4bef-b0e9-36d774d9111e"
+RACE_TPL = "3b26a121-0055-5309-86fa-5aba92a26614"
+HALF_ELF_TPL = "7c85076e-c58e-5c91-9ae1-845b935cfebd"
+SUBRACE_TPLS = ["a6d527d0-2219-57b5-8955-1e0363365362", "f8d99c70-6c3e-50dd-b190-5775949abef9", "5f60b7ff-5f93-5b82-be4e-7bcb80777b23", "3629fd17-e6b5-5566-848a-1bb9f2a98ace"]
+
+HIT_DIE = {"d10cb1b0-cce8-50d1-b87b-4fe07cb0a9d0": 12, "1c2cef43-d65a-5928-abe2-e55a42f9c338": 8, "f403c852-de2f-5c7a-a64a-395f2a2fd205": 8, "784109dc-7d59-539e-ad3e-f17df258e20b": 8, "9b016cc7-a2f1-5c75-8d4f-8442b64c57e8": 10, "b30ca59b-6fb3-544a-8c61-7eb4d8d4c8e0": 8, "0a36d7f7-f6ce-58e1-adfc-3defbcc140ca": 10, "45f6b04b-bdc2-59d6-ad09-befc91734d86": 10, "61f4514b-b2f9-573c-9e42-a39f5cf41dc2": 8, "ca5ada7e-8799-5edf-8389-31238fc95724": 6, "5cf1b3b8-e559-569c-8b0a-37123cea5c43": 8, "6d25954b-3fb8-5b2c-9d82-fcea41264407": 6}
+HP_PER_LEVEL = {"68194cd7-8c88-591d-8503-609f19560e19": 1}
+BONUSES = {"3c48ab45-88ec-587f-bd5b-b74171650c24": {"str": 2, "cha": 1}, "5b88acf3-fa26-56a6-8d53-407d391712c6": {"con": 2}, "c0a22c17-2cd6-54c2-9838-b1399122052c": {"dex": 2}, "767c0a61-4e63-5aec-8bcc-e8ed80994eda": {"int": 2}, "1af969f3-4ae9-5d6b-96c0-c88128fc4868": {"cha": 2}, "83ffa1e0-5364-5f27-a32d-a8e36e0c6e36": {"str": 2, "con": 1}, "9a0234ed-fe5d-595c-85ea-7958f6959cfa": {"dex": 2}, "daef5906-3629-59e9-85d4-6658ba3542fb": {"str": 1, "dex": 1, "con": 1, "int": 1, "wis": 1, "cha": 1}, "87ab3a49-f4b3-5675-8748-7876be30b3f7": {"int": 1, "cha": 2}, "085a6142-f44e-52d7-b4ed-b7dc72f2f87d": {"int": 1}, "68194cd7-8c88-591d-8503-609f19560e19": {"wis": 1}, "15d08c10-bd90-5b93-8fc6-7466daea7a1d": {"cha": 1}, "e89964b5-5eda-5e4b-aea4-038bb7d1067d": {"con": 1}}
+ABILITY_KEY = {"1c708f64-e666-5e37-8ba5-50fb38e38315": "cha", "24822b42-1c6e-5269-b249-d0922da58d66": "con", "34f2640f-29e5-51e7-bea0-415f32fbefe4": "dex", "72597585-5881-5f1a-b0cc-aea874e0d4c7": "int", "b38359bf-0d65-5605-ac93-d6439db4e25f": "str", "c2a5e2a7-27fe-5945-8650-0fd5a44fab53": "wis"}
+
+def final_scores(component_list):
+    stats = component_list.get(STATS_TPL)
+    if type(stats) != "dict":
+        return {}
+    result = {}
+    for key, score in stats.items():
+        result[key] = score
+    for tpl in [RACE_TPL] + SUBRACE_TPLS:
+        chosen = component_list.get(tpl)
+        if type(chosen) != "string":
+            continue
+        for key, bonus in BONUSES.get(chosen, {}).items():
+            result[key] = result.get(key, 0) + bonus
+    half = component_list.get(HALF_ELF_TPL)
+    if type(half) == "dict":
+        for ability in half.get("bonuses", []):
+            key = ABILITY_KEY.get(ability)
+            if key != None:
+                result[key] = result.get(key, 0) + 1
+    final = {}
+    for key, score in result.items():
+        final[key] = min(score, 20)
+    return final
+
+def modifier(score):
+    return (score - 10) // 2
+
+def generate_type(restrictions, component_list):
+    classes = component_list.get(CLASS_TPL)
+    if type(classes) != "dict":
+        return 10
+    entries = classes.get("classes", [])
+    if len(entries) == 0:
+        return 10
+    total = 0
+    dice_sum = 0
+    for entry in entries:
+        die = HIT_DIE.get(entry.get("class"))
+        if die == None:
+            return 10
+        total += entry.get("level", 0)
+        dice_sum += die * entry.get("level", 0)
+    if total < 1:
+        return 10
+    first_die = HIT_DIE[entries[0]["class"]]
+    mod = modifier(final_scores(component_list).get("con", 10))
+    bonus = 0
+    for tpl in SUBRACE_TPLS:
+        bonus += HP_PER_LEVEL.get(component_list.get(tpl), 0)
+    max_hp = max(dice_sum + total * mod, total) + total * bonus
+    min_hp = max(1, first_die + mod) + (total - 1) * max(1, 1 + mod) + total * bonus
+    return (min_hp + max_hp) // 2
+');
+INSERT INTO public.type_generation_scripts VALUES ('7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c10', '509b9865-a9e7-40e8-a7e0-071c7fda2f97', '# Base ability scores: standard array (15, 14, 13, 12, 10, 8) = 27 points.
+def generate_type(restrictions, component_list):
+    return {"str": 15, "dex": 14, "con": 13, "int": 12, "wis": 10, "cha": 8}
+');
 
 
 --
